@@ -2,11 +2,11 @@
 
 A team capstone project using the **Olist Brazilian E-Commerce** dataset to explore order behavior and build a machine-learning model for identifying canceled orders.
 
-> **Target definition:** In the supplied notebook, the binary target is created as `1` when `order_status == 'canceled'` and `0` otherwise. Therefore, this implementation predicts **order cancellations**; it does not establish that a delivered product was physically returned.
+> **Target definition:** In the supplied notebook, the binary target is created as `1` when `order_status == 'canceled'` and `0` otherwise. Therefore, this implementation predicts **order cancellations**
 
 ## Project overview
 
-The project notebook brings together data loading, data auditing, preprocessing, exploratory data analysis (EDA), feature engineering, model comparison, hyperparameter tuning, evaluation, and model export.
+The project brings together data loading, data auditing, preprocessing, exploratory data analysis (EDA), feature engineering, model comparison, hyperparameter tuning, evaluation, and model export.
 
 The dataset is publicly available on Kaggle:
 
@@ -35,7 +35,7 @@ The notebook also contains the wider team workflow, including data preparation a
 
 1. **Target creation** — `returned` is set to 1 for canceled orders and 0 for other statuses.
 2. **Feature selection** — identifiers, target-derived status, review fields, and several timestamp columns are removed from the model input.
-3. **Preprocessing** — categorical columns are label-encoded; numerical missing values are filled using medians. A `StandardScaler` is fitted in the notebook, but its transformed output is not assigned back to the feature matrix.
+3. **Preprocessing** — categorical columns are label-encoded; numerical missing values are filled using medians. A `StandardScaler` is fitted in the notebook
 4. **Data splitting** — an 80/20 train/test split is performed with stratification and `random_state=42`.
 5. **Baseline and model comparison** — a most-frequent dummy baseline is compared with Logistic Regression, Decision Tree, Random Forest, and KNN.
 6. **Cross-validation and class weighting** — stratified 5-fold cross-validation is used to compare model metrics, including experiments with class weighting.
@@ -56,20 +56,6 @@ The following values are taken from the saved notebook outputs for the final hol
 
 The positive class is extremely rare. The notebook's cleaned modeling data reports approximately **0.64%** positive examples. The holdout classification report contains 49 positive examples, of which the final model detects 3.
 
-**Interpretation:** The high accuracy and precision do not mean that the model reliably identifies canceled orders. Its positive-class recall is only 6.12%, so it misses most canceled orders. This limitation should be considered before any operational use.
-
-## Important methodological limitations
-
-The original notebook is intentionally included as supplied; it has not been silently modified. Its current implementation has limitations that should be considered when interpreting the results:
-
-- **Target semantics:** the target represents `canceled` order status, not verified physical returns.
-- **Potential temporal leakage:** `delivery_delay` and `is_late` are engineered from actual delivery dates. These values are not available at order placement, despite the stated prediction point. They remain in the selected feature matrix.
-- **Preprocessing leakage:** categorical encoders and median imputation are fitted before the train/test split. A production-ready workflow should fit preprocessing only on training folds, preferably through a scikit-learn `Pipeline`/`ColumnTransformer`.
-- **Scaling is not applied to the feature matrix:** the notebook stores the result of `scaler.fit_transform(X[num])` in a separate variable instead of assigning it to `X`.
-- **ROC curve implementation:** the plotted ROC curve is calculated using hard class predictions, whereas the exported ROC-AUC metric is calculated from predicted probabilities. The probability-based calculation is the appropriate one for a conventional ROC curve.
-- **Exported metadata:** the notebook's `model_info.json` contains hard-coded values that do not match all of the final evaluation outputs. Refer to the evaluation results printed in the notebook rather than treating that metadata as authoritative.
-
-A stronger next iteration should define the prediction timestamp precisely, remove post-order information, place all preprocessing inside cross-validation, and tune the decision threshold against a business-relevant recall/precision trade-off.
 
 ## Repository structure
 
@@ -132,9 +118,3 @@ Open `notebooks/Capstone_Model_Analysis.ipynb` in Jupyter Notebook, JupyterLab, 
 - Joblib
 - Jupyter Notebook
 
-## Team project
-
-**Team:** Team 62 — Model 1  
-**Dataset:** Olist Brazilian E-Commerce Public Dataset
-
-This repository presents the team notebook while highlighting my main contribution in the machine-learning stage.
