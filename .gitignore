@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment and local data
+.env
+*.csv
+*.parquet
+data/
+datasets/
+
+# Model artifacts and generated outputs (uncomment if you decide to version them)
+# *.joblib
+# models/
+# results/
